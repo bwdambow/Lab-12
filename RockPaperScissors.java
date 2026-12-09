@@ -1,73 +1,58 @@
-/**
- * Rock paper scissors simulation
- *
- * @author Hayden Holbrook <hjholbro@mtu.edu>
- * @author Drake Porter <drakepor@mtu.edu>
- * @date 11/11/2026
- */
-
 import java.util.Random;
 import java.util.Scanner;
+
+/**
+ * Class description.
+ *
+ * @author labmate1 <labmate1@mtu.edu>
+ * @author labmate2 <labmate2@mtu.edu>
+ * @date 11/11/2026
+ */
 public class RockPaperScissors {
 
     /**
-     * Simulates a rock paper scissors game. The program picks a random number between 0 and 2 and compares it to the user input. 
-     * Depending on whether the user or the program wins, the method returns a boolean value.
+     * Method description.
      *
-     * @return Returns winloss, which is true if the user wins and false if the user loses.
+     * @return returnvalue description.
      */
-    public boolean rockPaperScissors() {
-        String[] options = {"rock", "paper", "scissors"};
-        
-        Scanner scanner = new Scanner(System.in);
-        
-        
-        boolean run = true;
-        boolean winloss = true;
-        
-    while(run){
-        System.out.print("Rock, Paper, or Scissors?");
-        String choice = scanner.next();
-        
-
-        Random random = new Random();
-        int value = random.nextInt(3);
-        
-        if (choice.equals(options[0]) && value == 1 || choice.equals(options[1]) && value == 2 || choice.equals(options[2]) && value == 0) {
-            scanner.close();
-            winloss = false;
-            run = false;
+    public boolean rockPaperScissors(Scanner scanner) {
+        Random rand = new Random();
+        while(true){
+        String[] choices = {"Rock","Paper","Scissors"};
+        int cPUChoice = rand.nextInt(3);
+        System.out.println("Rock, Paper, or Scissors");
+        String input = scanner.next();
+        String cpuWord = choices[cPUChoice];
+        System.out.printf("CPU chose %s \n", cpuWord);
+        if ((cpuWord.equals(choices[2]) && input.equals(choices[0]) || cpuWord.equals(choices[1]) && input.equals(choices[2]) || cpuWord.equals(choices[0]) && input.equals(choices[1]))) {
+            return true;
         }
-        else if (choice.equals(options[0]) && value == 2 || choice.equals(options[1]) && value == 0 || choice.equals(options[2]) && value == 1){
-            scanner.close();
-            winloss = true;
-            run = false;
+        else if ( cpuWord.equals(choices[2]) && input.equals(choices[2]) || cpuWord.equals(choices[1]) && input.equals(choices[1]) || cpuWord.equals(choices[0]) && input.equals(choices[0])){
+            System.out.println("It's a tie");
         }
-        else if (choice.equals(options[0]) && value ==0 || choice.equals(options[1]) && value ==1 || choice.equals(options[2]) && value ==2) {
-            System.out.println("Tie Game! Play Again");     
-        }
-        
-        else {
-            System.out.println("Invalid entry, try again.");
-        }
-        }   
-        scanner.close();
-        return winloss;
-            
+        else if (cpuWord.equals(choices[2]) && input.equals(choices[1]) || cpuWord.equals(choices[1]) && input.equals(choices[0]) || cpuWord.equals(choices[0]) && input.equals(choices[2])){
+            return false;
         } 
-
+        else {
+            System.out.println("Input not excepted, please try again.");
+        }
+    }
+    }
+    
     /**
-     * Runs the RockPaperScissors class and outputs whether the user wins or loses.
+     * Method description.
      *
-     * @param args 
+     * @param args parameter description.
      */
     public static void main(String[] args) {
         RockPaperScissors runner = new RockPaperScissors();
-        if (runner.rockPaperScissors()) {
+        Scanner scanner = new Scanner(System.in);
+        if (runner.rockPaperScissors(scanner)) {
             System.out.println("You win!");
         }
         else {
             System.out.println("You lost.");
         }
+        scanner.close();
     }
 }
